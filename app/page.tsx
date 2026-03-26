@@ -20,6 +20,8 @@ export default function Home() {
             href="https://www.instagram.com/cheapbong/"
             role="button"
             className="btn btn-primary"
+            rel="noopener noreferrer"
+            target="_blank"
           >
             <SiInstagram size={20} />
             cheapbong
@@ -28,6 +30,8 @@ export default function Home() {
             href="https://www.instagram.com/ppl.cosmo/"
             role="button"
             className="btn btn-base-300"
+            rel="noopener noreferrer"
+            target="_blank"
           >
             <SiInstagram size={20} />
             ppl.cosmo
