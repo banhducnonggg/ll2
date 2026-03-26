@@ -1,4 +1,4 @@
-import CenterPopup from "./components/one";
+import CenterPopup from "./components/landing/one";
 
 export default function Home() {
   return (

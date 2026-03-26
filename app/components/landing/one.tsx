@@ -49,7 +49,7 @@ export default function CenterPopup({
           <p className="text-sm text-base-content/80">
             Chúc mừng sinh nhật Long 🥳
             <br />
-            Bao giờ cần bỏ cái này thì bảo dev nhé =&#41;&#41;&#41;
+            Bao giờ cần bỏ cái popup này thì bảo dev nhé =&#41;&#41;&#41;
           </p>
 
           <div className="card-actions justify-center mt-4">
