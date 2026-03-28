@@ -1,4 +1,17 @@
-export default function Diaries() {
+import Link from "next/link";
+import { getPayloadClient } from "@/lib/payload-server";
+
+export const dynamic = "force-dynamic";
+
+export default async function Diaries() {
+  const payload = await getPayloadClient();
+  const { docs: posts } = await payload.find({
+    collection: "posts",
+    sort: "-createdAt",
+    limit: 100,
+    depth: 0,
+  });
+
   return (
     <div className="min-h-screen bg-base-200">
       <main className="relative mx-auto min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
@@ -9,41 +22,29 @@ export default function Diaries() {
           Nhật ký
         </h1>
 
-        {/* List of diaries */}
-        <div className="flex flex-col gap-2 w-xs md:w-xl">
-          {/* Diary item */}
-          <details
-            className="collapse bg-base-100 border border-primary/36 join-item select-none text-left transition-all duration-300"
-            name="my-accordion-det"
-          >
-            <summary className="collapse-title font-semibold text-base-content">
-              {/* This is emoji */}
-              <span>Emoji</span>
-              {/* This is title */}
-              <span className="ml-2">Đây là tiêu đề</span>
-            </summary>
-            {/* This is content  */}
-            <div className="collapse-content text-sm text-base-content/90">
-              Đây là nội dung
-            </div>
-          </details>
-          {/* Diary item */}
-          <details
-            className="collapse bg-base-100 border border-primary/36 join-item select-none text-left transition-all duration-300"
-            name="my-accordion-det"
-          >
-            <summary className="collapse-title font-semibold text-base-content">
-              {/* This is emoji */}
-              <span>Emoji</span>
-              {/* This is title */}
-              <span className="ml-2">Đây là tiêu đề</span>
-            </summary>
-            {/* This is content  */}
-            <div className="collapse-content text-sm text-base-content/90">
-              Đây là nội dung
-            </div>
-          </details>
-        </div>
+        {posts.length === 0 ? (
+          <p className="text-base-content/70 text-center w-full">
+            Chưa có bài nào. Thêm bài trong /admin.
+          </p>
+        ) : (
+          <ul className="gap-4 flex flex-col w-xs md:w-2xl">
+            {posts.map((post) => (
+              <li key={post.id}>
+                <Link
+                  href={`/diaries/${post.slug}`}
+                  className="flex items-center gap-2 rounded-box border border-primary/20 bg-base-100 px-4 py-3 text-left transition hover:border-primary/40 hover:bg-base-100/80"
+                >
+                  <span className="text-2xl leading-none" aria-hidden>
+                    {post.emoji}
+                  </span>
+                  <span className="font-medium text-base-content">
+                    {post.title}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </main>
     </div>
   );
