@@ -10,7 +10,7 @@ export default function Diaries() {
         </h1>
 
         {/* List of diaries */}
-        <div className="flex flex-col gap-4 w-sm md:w-xl">
+        <div className="flex flex-col gap-2 w-xs md:w-xl">
           {/* Diary item */}
           <details
             className="collapse bg-base-100 border border-primary/36 join-item select-none text-left transition-all duration-300"
