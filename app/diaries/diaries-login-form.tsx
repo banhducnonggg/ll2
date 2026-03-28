@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { DIARIES_TAB_TOKEN_KEY } from "@/lib/diaries-tab";
 
-export default function DiariesLoginForm() {
+type Props = { onAuthed?: () => void };
+
+export default function DiariesLoginForm({ onAuthed }: Props) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -21,7 +24,20 @@ export default function DiariesLoginForm() {
         setError("Mật khẩu không đúng.");
         return;
       }
-      window.location.reload();
+      const data: unknown = await res.json();
+      const token =
+        typeof data === "object" &&
+        data !== null &&
+        "token" in data &&
+        typeof (data as { token: unknown }).token === "string"
+          ? (data as { token: string }).token
+          : null;
+      if (!token) {
+        setError("Phản hồi không hợp lệ.");
+        return;
+      }
+      sessionStorage.setItem(DIARIES_TAB_TOKEN_KEY, token);
+      onAuthed?.();
     } finally {
       setPending(false);
     }

@@ -3,8 +3,18 @@ import { NextResponse } from "next/server";
 import {
   DIARIES_SESSION_COOKIE,
   diariesSessionToken,
+  isValidDiariesSession,
   verifyDiariesPassword,
 } from "@/lib/diaries-auth";
+import { getDiariesBearerToken } from "@/lib/diaries-request-auth";
+
+export async function GET(request: Request) {
+  const token = getDiariesBearerToken(request);
+  if (!isValidDiariesSession(token ?? undefined)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  return NextResponse.json({ ok: true });
+}
 
 export async function POST(request: Request) {
   let body: unknown;
@@ -26,16 +36,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const cookieStore = await cookies();
-  cookieStore.set(DIARIES_SESSION_COOKIE, diariesSessionToken(), {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/diaries",
-    maxAge: 60 * 60 * 24 * 30,
+  return NextResponse.json({
+    ok: true,
+    token: diariesSessionToken(),
   });
-
-  return NextResponse.json({ ok: true });
 }
 
 export async function DELETE() {
