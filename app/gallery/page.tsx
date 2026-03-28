@@ -37,10 +37,10 @@ export default function Gallery() {
     <div className="min-h-screen bg-base-200">
       <main className="relative mx-auto min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
         <p className="badge badge-outline badge-neutral mb-4 uppercase tracking-widest font-serif">
-          bài kiểm tra ngày kỉ niệm 
+          đề cương kiểm tra bài cũ
         </p>
         <h1 className="text-4xl md:text-5xl mb-16 font-bold text-primary">
-          Ảnh ọt các kiểu
+        Bài kiểm tra ngày kỷ niệm
         </h1>
 
         <section

@@ -101,7 +101,7 @@ export function TimeElapsed() {
       "Ngày không tồn tại"
     );
   return (
-    <div className="card card-border shadow-sm bg-base-100 backdrop-blur-sm w-fit max-w-[96vw] md:max-w-[69vw] border-primary/36">
+    <div className="card card-border shadow-sm bg-base-100 backdrop-blur-sm w-fit min-w-xs max-w-[96vw] md:max-w-[69vw] border-primary/36">
       <div className="card-body gap-4 p-4">
         <h2 className="card-title justify-center font-serif font-bold">
           {displayText}

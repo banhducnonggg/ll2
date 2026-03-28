@@ -16,10 +16,10 @@ export default async function Diaries() {
     <div className="min-h-screen bg-base-200">
       <main className="relative mx-auto min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
         <p className="badge badge-outline badge-neutral mb-4 uppercase tracking-widest font-serif">
-          Không coi được thì nên xem lại
+          Chia sẻ cùng nhau xíu nào
         </p>
         <h1 className="text-4xl md:text-5xl mb-16 font-bold text-primary">
-          Nhật ký
+          Ngày hôm nay của bạn nhà thế nào
         </h1>
 
         {posts.length === 0 ? (

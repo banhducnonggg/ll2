@@ -35,7 +35,7 @@ export default function DiariesLoginForm() {
             Phần nhật ký
           </h2>
           <p className="text-sm text-base-content/70 text-center">
-            Nhập tên ig của e để vào xem.
+            Mật khẩu ở đâu còn lâu mới nói =&#41;&#41;&#41;
           </p>
           <form onSubmit={onSubmit} className="flex flex-col gap-3 mt-2">
             <input
