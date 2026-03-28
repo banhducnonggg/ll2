@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Long Linh",
+  title: "Chíp & Chòe",
   description: "Happy birthday",
 };
 

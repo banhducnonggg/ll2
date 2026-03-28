@@ -44,14 +44,11 @@ export default function CenterPopup({
       <div className="card w-full max-w-md bg-base-100 shadow-lg">
         <div className="card-body">
           <h2 className="card-title font-serif font-bold">
-            Đôi lời của dev
+            Chúc mừng sinh nhật bạn nhà
           </h2>
           <p className="text-sm text-base-content/80">
-            Chúc mừng sinh nhật Long 🥳
-            <br />
-            Bao giờ cần bỏ cái popup này thì bảo dev nhé =&#41;&#41;&#41;
+            Chào mừng anh đến với nhật kí của Chíp và Chòe
           </p>
-
           <div className="card-actions justify-center mt-4">
             <button className="btn btn-primary btn-soft" onClick={close} type="button">
               OK vào phần chính nhé

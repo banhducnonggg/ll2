@@ -9,10 +9,10 @@ export default function Home() {
       <CenterPopup />
       <main className="relative mx-auto min-h-screen flex flex-col items-center justify-center overflow-hidden px-6 py-20 text-center">
         <h1 className="text-4xl md:text-5xl md:mb-1 font-bold text-primary font-serif">
-          Long<span className="text-secondary"> Linh</span>
+          Chíp và<span className="text-secondary"> Chòe</span>
         </h1>
         <p className="text-sm text-base-content mb-8">
-          (Được rồi anh không nghĩ ra cái tên nào)
+          (Chúc mừng sinh nhật bạn nhà)
         </p>
         <TimeElapsed />
         <div className="flex flex-col md:flex-row gap-4 mt-8">

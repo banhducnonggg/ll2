@@ -96,7 +96,7 @@ export function TimeElapsed() {
 
   const displayText =
     timeParts.length > 0 ? (
-      <>Mấy nhỏ phát cơm chó được</>
+      "Our days together"
     ) : (
       "Ngày không tồn tại"
     );
