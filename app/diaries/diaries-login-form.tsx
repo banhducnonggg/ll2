@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+
+export default function DiariesLoginForm() {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setPending(true);
+    try {
+      const res = await fetch("/api/diaries-auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password }),
+      });
+      if (!res.ok) {
+        setError("Mật khẩu không đúng.");
+        return;
+      }
+      window.location.reload();
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-base-200 flex flex-col items-center justify-center px-6 py-20">
+      <div className="card bg-base-100 border border-primary/36 w-full max-w-sm shadow-lg">
+        <div className="card-body">
+          <h2 className="card-title text-primary font-bold justify-center">
+            Phần nhật ký
+          </h2>
+          <p className="text-sm text-base-content/70 text-center">
+            Nhập tên ig của e để vào xem.
+          </p>
+          <form onSubmit={onSubmit} className="flex flex-col gap-3 mt-2">
+            <input
+              type="password"
+              name="password"
+              autoComplete="current-password"
+              className="input input-bordered w-full"
+              placeholder="Mật khẩu"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={pending}
+            />
+            {error ? (
+              <p className="text-sm text-error" role="alert">
+                {error}
+              </p>
+            ) : null}
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={pending || !password}
+            >
+              {pending ? (
+                <span className="loading loading-spinner loading-sm" />
+              ) : (
+                "Vào xem"
+              )}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}
